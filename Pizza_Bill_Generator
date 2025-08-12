@@ -1,0 +1,69 @@
+# -----------------------------------
+# Pizza Bill Generator
+# -----------------------------------
+
+print("=== Welcome to Python Pizza Shop ===")
+
+# Step 1: Define menu prices
+# Dictionary for pizza sizes with their prices
+pizza_prices = {
+    "S": 100,  # Small pizza price
+    "M": 150,  # Medium pizza price
+    "L": 200   # Large pizza price
+}
+
+# Dictionary for toppings with their prices
+topping_prices = {
+    "Cheese": 30,
+    "Mushroom": 40,
+    "Paneer": 50,
+    "Chicken": 70
+}
+
+# Step 2: Display Menu
+print("\n--- Pizza Sizes ---")
+for size, price in pizza_prices.items():
+    size_name = "Small" if size == "S" else "Medium" if size == "M" else "Large"
+    print(f"{size}: {size_name} - ₹{price}")
+
+print("\n--- Toppings ---")
+for topping, price in topping_prices.items():
+    print(f"{topping} - ₹{price}")
+
+# Step 3: Take User Order
+# Get pizza size
+size = input("\nEnter pizza size (S/M/L): ").upper()
+if size not in pizza_prices:
+    print("❌ Invalid size! Please restart the program.")
+    exit()
+
+# Get quantity of pizzas
+quantity = int(input("Enter quantity: "))
+
+# Get topping choice
+topping_choice = input("Enter topping name (Cheese/Mushroom/Paneer/Chicken): ").capitalize()
+if topping_choice not in topping_prices:
+    print("❌ Invalid topping! Please restart the program.")
+    exit()
+
+# Step 4: Calculate the bill
+# Pizza cost = price of chosen size × quantity
+pizza_cost = pizza_prices[size] * quantity
+
+# Topping cost = price of chosen topping × quantity
+topping_cost = topping_prices[topping_choice] * quantity
+
+# Total bill = pizza cost + topping cost
+total_bill = pizza_cost + topping_cost
+
+# Step 5: Show the bill
+print("\n=== Your Bill ===")
+size_name = "Small" if size == "S" else "Medium" if size == "M" else "Large"
+print(f"Pizza Size   : {size_name}")
+print(f"Quantity     : {quantity}")
+print(f"Topping      : {topping_choice}")
+print(f"Pizza Cost   : ₹{pizza_cost}")
+print(f"Topping Cost : ₹{topping_cost}")
+print("--------------------------")
+print(f"Total Bill   : ₹{total_bill}")
+print("✅ Thank you for ordering from Python Pizza Shop!")
